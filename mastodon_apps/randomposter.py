@@ -28,11 +28,11 @@ class RandomPoster(BaseMastodon):
     re_strip_dots = re.compile(r"^[\. ]+")
 
     def setup(self):
-        if self.args.daily:
+        if self.args.scheduled:
             self.listen = False
 
     def add_app_args(self, parser):
-        parser.add_argument("--daily", action="store_true", help="Daily cron mode")
+        parser.add_argument("--scheduled", action="store_true", help="Scheduled cron mode")
         parser.add_argument("--random", action="store_true", help="Truly random post")
         parser.add_argument("--dry-run", action="store_true", help="Do not post")
         parser.add_argument("--datetime-override", help="Date/time override")
@@ -55,30 +55,36 @@ class RandomPoster(BaseMastodon):
             out.append(post)
         return out
 
-    def get_generation(self, day):
-        generations = self.config.get("generations", [{"generation": 1, "day": 0}])
+    def get_generation(self, step):
+        generations = self.config.get("generations", [{"generation": 1, "step": 0}])
         for g in sorted(generations, key=lambda x: x["generation"], reverse=True):
-            if g["day"] <= day:
+            if g["step"] <= step:
                 return g["generation"]
         return 1
 
-    def get_day_post(self, today):
-        day = (today - datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)).days
-        generation = self.get_generation(day)
+    def get_rrule(self, dtstart=None):
+        if dtstart is None:
+            dtstart = datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)
+        rrulestr = self.config.get("rrule", "RRULE:FREQ=DAILY")
+        return dateutil.rrule.rrulestr(rrulestr, dtstart=dtstart)
+
+    def get_step_post(self, dt):
+        step = self.get_rrule().replace(until=dt).count() - 1
+        generation = self.get_generation(step)
         posts = self.get_posts(generation)
         base_seed = self.get_seed()
         # Seed remains the same throughout the run of the posts,
         # but changes for the next run
-        day_base = day - (day % len(posts))
-        seed = base_seed + day_base
+        step_base = step - (step % len(posts))
+        seed = base_seed + step_base
         rand = random.Random()
         rand.seed(seed, version=2)
         rand.shuffle(posts)
-        pos = day % len(posts)
+        pos = step % len(posts)
         post = posts[pos]
         self.logger.debug(
-            "{} is generation {}, {} base -> {} day; picked position {}/{} with seed {}".format(
-                today, generation, day_base, day, pos, len(posts), seed
+            "{} is generation {}, {} base -> {} step; picked position {}/{} with seed {}".format(
+                dt, generation, step_base, step, pos, len(posts), seed
             )
         )
         return post
@@ -102,20 +108,23 @@ class RandomPoster(BaseMastodon):
 
     def run(self):
         if self.args.datetime_override:
-            today = dateutil.parser.parse(self.args.datetime_override)
-            if today.tzinfo:
-                today = today.astimezone(datetime.timezone.utc)
+            conf_now = dateutil.parser.parse(self.args.datetime_override)
+            if conf_now.tzinfo:
+                conf_now = conf_now.astimezone(datetime.timezone.utc)
             else:
-                today = today.replace(tzinfo=datetime.timezone.utc)
+                conf_now = conf_now.replace(tzinfo=datetime.timezone.utc)
         else:
-            today = datetime.datetime.now(tz=datetime.timezone.utc)
-        tomorrow = today + datetime.timedelta(days=1)
+            conf_now = datetime.datetime.now(tz=datetime.timezone.utc)
+        self.logger.debug("Assuming now is {}".format(conf_now))
+        rrule = self.get_rrule()
+        pick_now = rrule.before(conf_now)
+        pick_next = rrule.after(conf_now)
         if self.args.random:
             post = random.choice(self.config["posts"])
             next_post = None
         else:
-            post = self.get_day_post(today)
-            next_post = self.get_day_post(tomorrow)
+            post = self.get_step_post(pick_now)
+            next_post = self.get_step_post(pick_next)
 
         def get_desc(post):
             if post.get("boost"):
@@ -124,9 +133,9 @@ class RandomPoster(BaseMastodon):
                 desc = "Post: {}".format(post.get("status"))
             return desc
 
-        self.logger.info("Today ({}): {}".format(today, get_desc(post)))
+        self.logger.info("Now ({}): {}".format(pick_now, get_desc(post)))
         if next_post:
-            self.logger.info("Tomorrow ({}): {}".format(today, get_desc(next_post)))
+            self.logger.info("Next ({}): {}".format(pick_next, get_desc(next_post)))
 
         if post.get("boost"):
             if "/" in post["boost"]:
