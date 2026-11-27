@@ -117,8 +117,8 @@ class RandomPoster(BaseMastodon):
             conf_now = datetime.datetime.now(tz=datetime.timezone.utc)
         self.logger.debug("Assuming now is {}".format(conf_now))
         rrule = self.get_rrule()
-        pick_now = rrule.before(conf_now)
         pick_next = rrule.after(conf_now)
+        pick_now = rrule.before(pick_next)
         if self.args.random:
             post = random.choice(self.config["posts"])
             next_post = None
