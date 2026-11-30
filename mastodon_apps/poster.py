@@ -72,19 +72,23 @@ class RandomPoster(BaseMastodon):
         step = self.get_rrule().replace(until=dt).count() - 1
         generation = self.get_generation(step)
         posts = self.get_posts(generation)
-        base_seed = self.get_seed()
-        # Seed remains the same throughout the run of the posts,
-        # but changes for the next run
         step_base = step - (step % len(posts))
-        seed = base_seed + step_base
-        rand = random.Random()
-        rand.seed(seed, version=2)
-        rand.shuffle(posts)
+        mode = self.config.get("mode", "shuffled")
+        if mode == "series":
+            seed = None
+        else:
+            base_seed = self.get_seed()
+            # Seed remains the same throughout the run of the posts,
+            # but changes for the next run
+            seed = base_seed + step_base
+            rand = random.Random()
+            rand.seed(seed, version=2)
+            rand.shuffle(posts)
         pos = step % len(posts)
         post = posts[pos]
         self.logger.debug(
-            "{} is generation {}, {} base -> {} step; picked position {}/{} with seed {}".format(
-                dt, generation, step_base, step, pos, len(posts), seed
+            "{} is generation {}, {} base -> {} step; picked position {}/{} in mode {}{}".format(
+                dt, generation, step_base, step, pos, len(posts), mode, (" with seed {}".format(seed) if mode == "shuffled" else "")
             )
         )
         return post
