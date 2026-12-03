@@ -142,40 +142,43 @@ class RandomPoster(BaseMastodon):
             self.logger.info("Next ({}): {}".format(pick_next, get_desc(next_post)))
 
         if post.get("boost"):
-            if "/" in post["boost"]:
-                params = {
-                    "q": post["boost"],
-                    "type": "statuses",
-                    "resolve": "true",
-                    "limit": "1",
-                }
-                r = self.api(
-                    "{}/api/v2/search".format(self.url_base),
-                    params=params,
-                )
-                boost_id = r["statuses"][0]["id"]
-                self.logger.debug("Resolved {} to {}".format(post["boost"], boost_id))
-            else:
-                boost_id = str(post["boost"])
+            self.post_boost(post)
+        else:
+            self.post_post(post)
+
+    def post_boost(self, post):
+        if "/" in post["boost"]:
+            params = {
+                "q": post["boost"],
+                "type": "statuses",
+                "resolve": "true",
+                "limit": "1",
+            }
+            r = self.api(
+                "{}/api/v2/search".format(self.url_base),
+                params=params,
+            )
+            boost_id = r["statuses"][0]["id"]
+            self.logger.debug("Resolved {} to {}".format(post["boost"], boost_id))
+        else:
+            boost_id = str(post["boost"])
 
         if self.args.dry_run:
             return
 
-        if post.get("boost"):
-            # "unreblog" is idempotent
-            self.api(
-                "{}/api/v1/statuses/{}/unreblog".format(self.url_base, boost_id),
-                method="POST",
-            )
-            self.api(
-                "{}/api/v1/statuses/{}/reblog".format(self.url_base, boost_id),
-                method="POST",
-            )
-            return
-        else:
-            self.post_post(post)
+        # "unreblog" is idempotent
+        self.api(
+            "{}/api/v1/statuses/{}/unreblog".format(self.url_base, boost_id),
+            method="POST",
+        )
+        self.api(
+            "{}/api/v1/statuses/{}/reblog".format(self.url_base, boost_id),
+            method="POST",
+        )
 
     def post_post(self, post, in_reply_to_id=None, status_prefix=None, visibility=None):
+        if self.args.dry_run:
+            return
         attachments = post.get("attachments", [])
         backoffs = []
         attachment_ids = []
