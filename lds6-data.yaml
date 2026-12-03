@@ -1,0 +1,157 @@
+# SPDX-PackageName: mastodon-apps
+# SPDX-PackageSupplier: Ryan Finnie <ryan@finnie.org>
+# SPDX-PackageDownloadLocation: https://forge.colobox.com/rfinnie/mastodon-apps
+# SPDX-FileCopyrightText: © 2026 Ryan Finnie <ryan@finnie.org>
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
+---
+posts:
+  # Rutherford buys a "fixer-upper" NX and must get it 200 light years
+  # back home. Mariner wakes up on Boreth with a hangover and a Kahless
+  # tattoo.
+  - boost: "https://m29.us/@lds6/117332410442472036"
+
+  # Dr. T'Ana is confined to quarters for her own safety after an
+  # engineering experiment sends laser dots all over the ship. Boimler
+  # camps out for the new PADD's midnight launch.
+  - boost: "https://m29.us/@lds6/117349330067147166"
+
+  # Tendi starts getting wrong-subspace hails from people looking for
+  # Mistress of the Autumnal Constellations. Nobody is buying Shaxs's
+  # pottery on Fetsy.
+  - boost: "https://m29.us/@lds6/117360679758807610"
+
+  # Mariner invites Captain Freeman to the weekly TTRPG group, and is
+  # horrified when she accepts. Rutherford's implant is infected with a
+  # Quarkcoin miner.
+  - boost: "https://m29.us/@lds6/117372325075862709"
+
+  # T'Lyn enters pon farr during a long-term deep-space assignment; this
+  # is not a problem as there are twelve Vulcan males on the ship.
+  # Moopsy runs for political office.
+  - boost: "https://m29.us/@lds6/117390136411040667"
+
+  # Tendi must confront her pirating past during this year's Federation
+  # Tax Season. The Ferengi won't stop trading with time travelers.
+  - boost: "https://m29.us/@lds6/117400519815453859"
+
+  # It's up to the Cerritos to resupply Starbase 80 after their
+  # FederEats rating gets too low for anyone to deliver to them. Boimler
+  # tries an energy drink.
+  - boost: "https://m29.us/@lds6/117412118863685801"
+
+  # Captain Ma'ah is given command of the Cerritos for a special
+  # mission. Tensions rise when he requires Dr. Migleemo to wear a
+  # standard uniform on the bridge. Friendships are strained between
+  # Beta Shift and Delta Shift when Ma'ah switches to a three-shift
+  # rotation. [Two-parter]
+  - boost: "https://m29.us/@lds6/117429351661444550"
+
+  # Peanut Hamper gets a dressing down from Captain Freeman to see if
+  # she has the courage to go on a dangerous mission; she fails the
+  # test. Mariner imports a case of illegal Dominion Ale.
+  - boost: "https://m29.us/@lds6/117440256997450468"
+
+  # Ensign Barnes eschews her friends and retreats into a holodeck
+  # therapy program to address her lingering fear of open flames. Ransom
+  # tries to cancel his gym membership.
+  - boost: "https://m29.us/@lds6/117451748077034855"
+
+  # Rutherford is having trouble sleeping; T'Ana prescribes him warm
+  # milk with nutmeg and off-label Retinax V. Boimler challenges the
+  # senior staff to a competitive Fun Run.
+  - boost: "https://m29.us/@lds6/117469199853516541"
+
+  # Mariner abruptly resigns from Starfleet, and moves to a trailer park
+  # in Vasquez Rocks. AGIMUS and Tyrannikillicus start a podcast.
+  - boost: "https://m29.us/@lds6/117480128871074588"
+
+  # Dr. T'Ana falls in love with an anaphasic lifeform, who breaks up
+  # with her after she yells "**** yeah, I'm a ****ing ghost ****er!"
+  # Mark Twain devises a plan to escape the holodeck.
+  - boost: "https://m29.us/@lds6/117491271482287825"
+
+  # Guest star Purple Enterprise Data returns to the grey universe, only
+  # to discover Mariner's creepy holodeck recreation of him. Boimler and
+  # Rutherford subscribe to a meal kit service.
+  - boost: "https://m29.us/@lds6/117509540667386438"
+
+  # Imprisoned and telepathically joined by an alien race, Rutherford
+  # and Tendi remember all the great meals they've replicated. [Clip
+  # show]
+  - boost: "https://m29.us/@lds6/117520407446599068"
+
+  # Mirror universe Admiral Buenamigo kidnaps the Cerritos crew to help
+  # fight his good counterpart, Malenemigo. Taquitos Night is
+  # rescheduled for the third time this month.
+  - boost: "https://m29.us/@lds6/117532293660954300"
+
+  # During a high-stakes away mission, the shuttlecraft Sequoia is
+  # ticketed and towed away for blight. Billups grabs a late lunch.
+  - boost: "https://m29.us/@lds6/117549851110076881"
+
+  # Boimler mistakes a Changeling for liquid latinum and is arrested on
+  # non-humanoid trafficking charges. T'Lyn is signed to an e-sports
+  # team.
+  - boost: "https://m29.us/@lds6/117559431452548140"
+
+  # A freak accident sends La'An Noonien-Singh into the future, and the
+  # crew of the Cerritos must find an ancient grappler to send her back.
+  # [Crossover episode]
+  - boost: "https://m29.us/@lds6/117582221438027910"
+
+  # The lower deckers must work overtime as the EPS conduits go on
+  # strike; guest starring Miles O'Brien as the union organizer. Goodgey
+  # loses his temper after a stressful day at work.
+  - boost: "https://m29.us/@lds6/117593195446376995"
+
+  # Mariner, Boimler, Tendi and Rutherford must return to Starfleet
+  # Academy after discovering they're missing a half-credit elective and
+  # never actually graduated. Moopsy hires a reputational crisis
+  # manager.
+  - boost: "https://m29.us/@lds6/117600341686352205"
+
+  # Dr. T'Ana takes a shuttle back to Starfleet Medical for a routine
+  # booster spaying. Kayshon develops back pain after Starfleet switches
+  # to spandex uniforms.
+  - boost: "https://m29.us/@lds6/117610450626707524"
+
+  # The Cerritos crew are transported back to early 24th century San
+  # Francisco, and must find a way to get home to the late 24th century.
+  # [10-episode season arc]
+  - boost: "https://m29.us/@lds6/117626987280497733"
+
+  # Boimler must fight off intruders aboard an abandoned Cerritos, the
+  # only way he knows how: dozens of replicated saddles. Mariner enters
+  # a yodeling competition.
+  - boost: "https://m29.us/@lds6/117639373663615834"
+
+  # Tendi develops a way to use the remnants of the Borg trans-warp
+  # network for communication, and uses it to call Neelix. T'Lyn is
+  # performing her duties satisfactorily.
+  - boost: "https://m29.us/@lds6/117667686876571798"
+
+  # The Cerritos hosts a delegation of strange humanoid aliens with
+  # ridges on their foreheads. Poetry night is double-booked between the
+  # junior and senior staff.
+  - boost: "https://m29.us/@lds6/117679061403260786"
+
+  # Rutherford is infatuated with the music of Dido, although his trip
+  # to her concert on Rantor 6 may be moved because of a war in the
+  # Ashtar Nebula. [Guest starring Captain Worf]
+  - boost: "https://m29.us/@lds6/117689944956814083"
+
+  # Shaxs is reprimanded for using a photon torpedo to send himself to a
+  # forbidden Genesis vacation planet. Captain Freeman is not sure if
+  # she's ever seen Pakleds and Drookmani in the same room.
+  - boost: "https://m29.us/@lds6/117706894532496258"
+
+  # The Cerritos must go back in time and risk it all to save the future
+  # of the Cerritos-C. The tap-to-pay terminal in the holodeck is out of
+  # order.
+  - boost: "https://m29.us/@lds6/117717956206397914"
+
+  # Jennifer gives Mariner a phaser rifle rack for their anniversary, a
+  # year after they broke up. Cetacean Ops hosts a swimsuit party for
+  # Delta Shift.
+  - boost: "https://m29.us/@lds6/117728998642760266"
