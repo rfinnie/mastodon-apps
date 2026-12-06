@@ -20,6 +20,8 @@ import time
 import requests
 import yaml
 
+from .ratelimit_sleep_time import ratelimit_sleep_time
+
 
 class BaseMastodon:
     name = "mastodon"
@@ -143,6 +145,12 @@ class BaseMastodon:
     def on_keepalive(self):
         pass
 
+    def api_sleep(self, r):
+        sleep_time = ratelimit_sleep_time(r)
+        if sleep_time:
+            self.logger.debug("Sleeping {} for rate limit".format(sleep_time))
+            time.sleep(sleep_time.total_seconds())
+
     def api(self, url, method="GET", data=None, files=None, get_result=False, idempotency=None, params=None):
         url = self.url_base + "/api/" + url
         headers = {
@@ -177,6 +185,7 @@ class BaseMastodon:
             **kwargs,
         )
         r.raise_for_status()
+        self.api_sleep(r)
         if get_result:
             return r
         else:
