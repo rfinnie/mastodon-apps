@@ -20,8 +20,8 @@ import dateutil.parser
 from .mastodon import BaseMastodon
 
 
-class RandomPoster(BaseMastodon):
-    name = "randomposter"
+class Poster(BaseMastodon):
+    name = "poster"
     calling_file = __file__
     listen = True
     re_strip_users = re.compile(r"^(\@[a-zA-Z0-9\.@\-_]+ +)+")
@@ -255,7 +255,7 @@ class RandomPoster(BaseMastodon):
 
 
 def main():
-    return RandomPoster().main()
+    return Poster().main()
 
 
 if __name__ == "__main__":
