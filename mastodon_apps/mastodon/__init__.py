@@ -144,6 +144,7 @@ class BaseMastodon:
         pass
 
     def api(self, url, method="GET", data=None, files=None, get_result=False, idempotency=None, params=None):
+        url = self.url_base + "/api/" + url
         headers = {
             "Authorization": "Bearer {}".format(self.config["bearer_token"]),
         }
@@ -212,8 +213,8 @@ class BaseMastodon:
                 merge_dicts(self.config, yaml.safe_load(f))
         self.url_base = self.config["url_base"]
 
-        self.server = self.api("{}/api/v2/instance".format(self.url_base))
-        self.me = self.api("{}/api/v1/accounts/verify_credentials".format(self.url_base))
+        self.server = self.api("v2/instance")
+        self.me = self.api("v1/accounts/verify_credentials")
         self.logger.debug("I am {} ({})".format(self.me["display_name"], self.me["username"]))
 
         self.setup()

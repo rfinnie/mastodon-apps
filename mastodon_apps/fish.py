@@ -33,7 +33,7 @@ class Fish(BaseMastodon):
             else:
                 visibility = mention["status"]["visibility"]
             self.api(
-                "{}/api/v1/statuses".format(self.url_base),
+                "v1/statuses",
                 data={
                     "status": reply_text,
                     "in_reply_to_id": mention["status"]["id"],
@@ -43,14 +43,14 @@ class Fish(BaseMastodon):
             )
             if not mention["status"]["in_reply_to_id"]:
                 self.api(
-                    "{}/api/v1/statuses/{}/favourite".format(self.url_base, mention["status"]["id"]),
+                    "v1/statuses/{}/favourite".format(mention["status"]["id"]),
                     method="POST",
                 )
         elif self.re_iwill.search(post_text):
             if mention["status"].get("in_reply_to_account_id") != self.me["id"]:
                 return
             self.api(
-                "{}/api/v1/statuses/{}/favourite".format(self.url_base, mention["status"]["id"]),
+                "v1/statuses/{}/favourite".format(mention["status"]["id"]),
                 method="POST",
             )
 

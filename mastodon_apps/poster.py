@@ -100,7 +100,7 @@ class Poster(BaseMastodon):
             self.logger.debug("Waiting {}s for attachment processing".format(wait_secs))
             time.sleep(wait_secs)
             for attachment_id in attachment_ids.copy():
-                res = self.api("{}/api/v1/media/{}".format(self.url_base, attachment_id), get_result=True)
+                res = self.api("v1/media/{}".format(attachment_id), get_result=True)
                 if res.status_code == 200:
                     self.logger.debug("Attachment {} has processed".format(attachment_id))
                     attachment_ids.remove(attachment_id)
@@ -155,7 +155,7 @@ class Poster(BaseMastodon):
                 "limit": "1",
             }
             r = self.api(
-                "{}/api/v2/search".format(self.url_base),
+                "v2/search",
                 params=params,
             )
             boost_id = r["statuses"][0]["id"]
@@ -168,11 +168,11 @@ class Poster(BaseMastodon):
 
         # "unreblog" is idempotent
         self.api(
-            "{}/api/v1/statuses/{}/unreblog".format(self.url_base, boost_id),
+            "v1/statuses/{}/unreblog".format(boost_id),
             method="POST",
         )
         self.api(
-            "{}/api/v1/statuses/{}/reblog".format(self.url_base, boost_id),
+            "v1/statuses/{}/reblog".format(boost_id),
             method="POST",
         )
 
@@ -192,7 +192,7 @@ class Poster(BaseMastodon):
             attachment_mime = mimetypes.guess_type(f.as_uri())[0]
             attachment_filename = "attachment.{}".format(mimetypes.guess_extension(attachment_mime))
             res = self.api(
-                "{}/api/v2/media".format(self.url_base),
+                "v2/media",
                 data=data,
                 files={
                     "file": (attachment_filename, fh, attachment_mime),
@@ -227,7 +227,7 @@ class Poster(BaseMastodon):
         if in_reply_to_id:
             data.append(("in_reply_to_id", in_reply_to_id))
         self.api(
-            "{}/api/v1/statuses".format(self.url_base),
+            "v1/statuses",
             data=data,
             method="POST",
         )
@@ -249,7 +249,7 @@ class Poster(BaseMastodon):
             )
         elif "thank you" in post_text or "thanks" in post_text:
             self.api(
-                "{}/api/v1/statuses/{}/favourite".format(self.url_base, mention["status"]["id"]),
+                "v1/statuses/{}/favourite".format(mention["status"]["id"]),
                 method="POST",
             )
 

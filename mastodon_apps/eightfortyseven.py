@@ -128,7 +128,7 @@ class EightFortySeven(BaseMastodon):
             return
 
         self.api(
-            "{}/api/v1/statuses".format(self.url_base),
+            "v1/statuses",
             data={
                 "status": post_text,
                 "visibility": "public",

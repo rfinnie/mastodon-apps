@@ -82,7 +82,7 @@ class Printer(BaseMastodon):
 
         if self.config.get("favorite_printed", True) and (not status["in_reply_to_id"]):
             self.api(
-                "{}/api/v1/statuses/{}/favourite".format(self.url_base, status["id"]),
+                "v1/statuses/{}/favourite".format(status["id"]),
                 method="POST",
             )
             self.logger.info("Favorited {}".format(status["url"]))
